@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おんがくあそび</title>
+<script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
+<style>
+body { margin:0; font-family:sans-serif; background:#87CEFA;}
+#stage { display:flex; justify-content:space-around; margin-top:50px;}
+.slot { width:80px; height:100px; background:white; border-radius:20px;}
+#chars { display:flex; gap:10px; padding:10px; background:white; position:fixed; bottom:0; width:100%;}
+.char { width:60px; height:60px; background:#eee; display:flex; align-items:center; justify-content:center;}
+</style>
+</head>
+<body>
+
+<div id="stage"></div>
+<div id="chars"></div>
+
+<script>
+const sounds = {
+  kick:"https://tonejs.github.io/audio/drum-samples/CR78/kick.mp3",
+  snare:"https://tonejs.github.io/audio/drum-samples/CR78/snare.mp3",
+  hat:"https://tonejs.github.io/audio/drum-samples/CR78/hihat.mp3"
+};
+
+let selected=null;
+const players={};
+
+Object.keys(sounds).forEach(k=>{
+  players[k]=new Tone.Player(sounds[k]).toDestination();
+});
+
+const stage=document.getElementById("stage");
+for(let i=0;i<4;i++){
+  const div=document.createElement("div");
+  div.className="slot";
+  div.onclick=async ()=>{
+    if(!selected)return;
+    await Tone.start();
+    players[selected].start();
+    div.innerText=selected;
+  };
+  stage.appendChild(div);
+}
+
+const chars=document.getElementById("chars");
+Object.keys(sounds).forEach(k=>{
+  const div=document.createElement("div");
+  div.className="char";
+  div.innerText=k;
+  div.onclick=()=>selected=k;
+  chars.appendChild(div);
+});
+</script>
+
+</body>
+</html>
